@@ -87,9 +87,9 @@ python -m pytest -q tests
 
 ```bash
 pip install vllm==0.35.0
-hf download oguzhanercan/Mavera-9B-FLASH --include "16k/*" --local-dir ./Mavera-9B-FLASH
+hf download oguzhanercan/Mavera-9B-FLASH --include "16k/*" --local-dir ./Mavera-9B-FLASH-weights
 vllm serve BILGEM-AI/Bilge-9B-base --dtype bfloat16 --max-model-len 8192 \
-  --speculative-config '{"method": "eagle3", "model": "./Mavera-9B-FLASH/16k", "num_speculative_tokens": 3}'
+  --speculative-config '{"method": "eagle3", "model": "./Mavera-9B-FLASH-weights/16k", "num_speculative_tokens": 3}'
 ```
 
 Set `VLLM_BATCH_INVARIANT=1` if you need greedy output that is bit-identical to autoregressive vLLM. This mode is slower; see [LIMITATIONS.md](LIMITATIONS.md).
