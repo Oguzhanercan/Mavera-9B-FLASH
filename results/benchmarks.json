@@ -1,0 +1,611 @@
+{
+ "release_candidate": {
+  "drafter_checkpoint": "M2 (flash_head_v2_5m.pt, step 1920)",
+  "exports": [
+   "16K",
+   "32K"
+  ],
+  "num_speculative_tokens": 3,
+  "target": "BILGEM-AI/Bilge-9B-base@80a1afcddd45b33cebad7924d3233316d33dde88"
+ },
+ "notes": [
+  "Generation-based (Gen-MC, GSM8K, code, SQL) rows were run with native vLLM EAGLE-3 speculative decoding active (non-zero spec_decode accepted-token counters). Log-likelihood rows use prompt_logprobs and do NOT exercise speculative decoding; they only show that the target is unchanged.",
+  "Default BF16 mode is not bit-identical to autoregressive decoding: GSM8K-TR outputs were identical for only 535/1319 items (16K). Score differences are within noise and must not be read as capability changes.",
+  "Gen-MC tasks generate ~2 tokens per item, so they exercise speculative decoding only lightly.",
+  "Bootstrap (seed 0, 10k resamples) CI for GSM8K-TR 16K is [-1.90, +0.83] pp (reported [-1.90, +0.91]); a normal-approximation paired CI is [-1.92, +0.86] pp. The -2 pp non-inferiority margin is met narrowly; the margin's pre-registration could not be verified from artifacts."
+ ],
+ "quality_generation_active_speculation": {
+  "hardware": "NVIDIA A100-SXM4-40GB",
+  "engine": "vllm 0.35.0, torch 2.14.0+cu130, transformers 5.25.1, BF16, batched offline LLM.generate, temperature 0, repetition_penalty 1.0",
+  "rows": {
+   "gsm8k_tr": [
+    {
+     "benchmark": "GSM8K-TR (test, 3-shot, max 320 tok)",
+     "variant": "flash16k",
+     "n": 1319,
+     "ar_pct": 65.88,
+     "flash_pct": 65.35,
+     "delta_pp": -0.53,
+     "discordant_ar_only": 47,
+     "discordant_flash_only": 40,
+     "exact_mcnemar_p": 0.52,
+     "identical_output_items": 535,
+     "truncated_ar_flash": [
+      32,
+      34
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -1.9,
+      0.83
+     ]
+    },
+    {
+     "benchmark": "GSM8K-TR (test, 3-shot, max 320 tok)",
+     "variant": "flash32k",
+     "n": 1319,
+     "ar_pct": 65.88,
+     "flash_pct": 65.5,
+     "delta_pp": -0.38,
+     "discordant_ar_only": 52,
+     "discordant_flash_only": 47,
+     "exact_mcnemar_p": 0.688,
+     "identical_output_items": 530,
+     "truncated_ar_flash": [
+      32,
+      30
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -1.9,
+      1.06
+     ]
+    }
+   ],
+   "arc_challenge_tr_gen": [
+    {
+     "benchmark": "ARC-Challenge-TR Gen-MC (letter generation, max 16 tok)",
+     "variant": "flash16k",
+     "n": 1172,
+     "ar_pct": 73.46,
+     "flash_pct": 73.46,
+     "delta_pp": 0.0,
+     "discordant_ar_only": 0,
+     "discordant_flash_only": 0,
+     "exact_mcnemar_p": 1.0,
+     "identical_output_items": 1169,
+     "truncated_ar_flash": [
+      0,
+      0
+     ],
+     "paired_bootstrap_ci95_pp": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "hellaswag_tr_gen": [
+    {
+     "benchmark": "HellaSwag-TR Gen-MC (validation)",
+     "variant": "flash16k",
+     "n": 1554,
+     "ar_pct": 68.6,
+     "flash_pct": 68.53,
+     "delta_pp": -0.06,
+     "discordant_ar_only": 1,
+     "discordant_flash_only": 0,
+     "exact_mcnemar_p": 1,
+     "identical_output_items": 1553,
+     "truncated_ar_flash": [
+      9,
+      9
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -0.19,
+      0.0
+     ]
+    }
+   ],
+   "piqa_tr_gen": [
+    {
+     "benchmark": "PIQA-TR Gen-MC (validation)",
+     "variant": "flash16k",
+     "n": 1838,
+     "ar_pct": 69.37,
+     "flash_pct": 69.42,
+     "delta_pp": 0.05,
+     "discordant_ar_only": 1,
+     "discordant_flash_only": 2,
+     "exact_mcnemar_p": 1,
+     "identical_output_items": 1835,
+     "truncated_ar_flash": [
+      0,
+      0
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -0.11,
+      0.22
+     ]
+    }
+   ],
+   "humaneval": [
+    {
+     "benchmark": "HumanEval pass@1 (0-shot, 5 s sandbox)",
+     "variant": "flash16k",
+     "n": 164,
+     "ar_pct": 31.1,
+     "flash_pct": 29.88,
+     "delta_pp": -1.22,
+     "discordant_ar_only": 3,
+     "discordant_flash_only": 1,
+     "exact_mcnemar_p": 0.625,
+     "identical_output_items": 95,
+     "truncated_ar_flash": [
+      29,
+      29
+     ],
+     "timeouts_ar_flash": [
+      0,
+      0
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -3.66,
+      1.22
+     ]
+    },
+    {
+     "benchmark": "HumanEval pass@1 (0-shot, 5 s sandbox)",
+     "variant": "flash32k",
+     "n": 164,
+     "ar_pct": 31.1,
+     "flash_pct": 31.1,
+     "delta_pp": 0.0,
+     "discordant_ar_only": 3,
+     "discordant_flash_only": 3,
+     "exact_mcnemar_p": 1,
+     "identical_output_items": 91,
+     "truncated_ar_flash": [
+      29,
+      31
+     ],
+     "timeouts_ar_flash": [
+      0,
+      0
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -3.05,
+      3.05
+     ]
+    }
+   ],
+   "mbpp": [
+    {
+     "benchmark": "MBPP pass@1 (full/test, 3-shot)",
+     "variant": "flash16k",
+     "n": 500,
+     "ar_pct": 28.8,
+     "flash_pct": 30.2,
+     "delta_pp": 1.4,
+     "discordant_ar_only": 7,
+     "discordant_flash_only": 14,
+     "exact_mcnemar_p": 0.189,
+     "identical_output_items": 291,
+     "truncated_ar_flash": [
+      29,
+      27
+     ],
+     "timeouts_ar_flash": [
+      1,
+      1
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -0.4,
+      3.2
+     ]
+    },
+    {
+     "benchmark": "MBPP pass@1 (full/test, 3-shot)",
+     "variant": "flash32k",
+     "n": 500,
+     "ar_pct": 28.8,
+     "flash_pct": 29.2,
+     "delta_pp": 0.4,
+     "discordant_ar_only": 8,
+     "discordant_flash_only": 10,
+     "exact_mcnemar_p": 0.815,
+     "identical_output_items": 294,
+     "truncated_ar_flash": [
+      29,
+      28
+     ],
+     "timeouts_ar_flash": [
+      1,
+      1
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -1.2,
+      2.0
+     ]
+    }
+   ],
+   "sql_exec": [
+    {
+     "benchmark": "Local SQL-Exec TR+EN (procedurally generated, 60 items)",
+     "variant": "flash16k",
+     "n": 60,
+     "ar_pct": 76.67,
+     "flash_pct": 81.67,
+     "delta_pp": 5.0,
+     "discordant_ar_only": 0,
+     "discordant_flash_only": 3,
+     "exact_mcnemar_p": 0.25,
+     "identical_output_items": 51,
+     "truncated_ar_flash": [
+      0,
+      0
+     ],
+     "sql_exec_valid_ar_flash": [
+      53,
+      54
+     ],
+     "paired_bootstrap_ci95_pp": [
+      0.0,
+      11.67
+     ]
+    },
+    {
+     "benchmark": "Local SQL-Exec TR+EN (procedurally generated, 60 items)",
+     "variant": "flash32k",
+     "n": 60,
+     "ar_pct": 76.67,
+     "flash_pct": 81.67,
+     "delta_pp": 5.0,
+     "discordant_ar_only": 1,
+     "discordant_flash_only": 4,
+     "exact_mcnemar_p": 0.375,
+     "identical_output_items": 46,
+     "truncated_ar_flash": [
+      0,
+      0
+     ],
+     "sql_exec_valid_ar_flash": [
+      53,
+      53
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -1.67,
+      13.33
+     ]
+    }
+   ]
+  }
+ },
+ "quality_loglikelihood_no_speculation": {
+  "rows": {
+   "arc_challenge_tr_loglik": [
+    {
+     "benchmark": "ARC-Challenge-TR log-likelihood acc_norm",
+     "variant": "flash16k",
+     "n": 1172,
+     "ar_pct": 43.6,
+     "flash_pct": 43.69,
+     "delta_pp": 0.09,
+     "discordant_ar_only": 1,
+     "discordant_flash_only": 2,
+     "exact_mcnemar_p": 1,
+     "identical_output_items": 1167,
+     "truncated_ar_flash": [
+      0,
+      0
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -0.17,
+      0.43
+     ]
+    }
+   ],
+   "hellaswag_tr_loglik": [
+    {
+     "benchmark": "HellaSwag-TR log-likelihood acc_norm",
+     "variant": "flash16k",
+     "n": 1554,
+     "ar_pct": 64.16,
+     "flash_pct": 64.16,
+     "delta_pp": 0.0,
+     "discordant_ar_only": 0,
+     "discordant_flash_only": 0,
+     "exact_mcnemar_p": 1.0,
+     "identical_output_items": 1554,
+     "truncated_ar_flash": [
+      0,
+      0
+     ],
+     "paired_bootstrap_ci95_pp": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "piqa_tr_loglik": [
+    {
+     "benchmark": "PIQA-TR log-likelihood acc_norm",
+     "variant": "flash16k",
+     "n": 1838,
+     "ar_pct": 70.24,
+     "flash_pct": 70.24,
+     "delta_pp": 0.0,
+     "discordant_ar_only": 2,
+     "discordant_flash_only": 2,
+     "exact_mcnemar_p": 1,
+     "identical_output_items": 1834,
+     "truncated_ar_flash": [
+      0,
+      0
+     ],
+     "paired_bootstrap_ci95_pp": [
+      -0.22,
+      0.22
+     ]
+    }
+   ]
+  }
+ },
+ "latency_single_request": {
+  "hardware": "NVIDIA A100-SXM4-80GB",
+  "engine": "vllm 0.35.0, BF16, CUDA graphs (enforce_eager=False), max_model_len 9216, gpu_memory_utilization 0.88",
+  "protocol": "42 natural prompts (7 domains x 6), max_tokens 192, temperature 0, concurrency 1, 2 short warm-up generations per engine, one timed run per prompt, engines measured sequentially in separate LLM instances. End-to-end time includes prefill.",
+  "metric_definitions": {
+   "agg_e2e_speedup": "sum(AR e2e seconds) / sum(FLASH e2e seconds) over paired prompts; this is the headline 1.729x",
+   "mean_prompt_speedup": "mean over prompts of AR/FLASH e2e ratio (1.867x for 16K; not the headline)",
+   "throughput_ratio": "FLASH tok/s / AR tok/s using generated tokens (1.713x for 16K; outputs differ in length for 9/42 prompts)"
+  },
+  "16K_K3": {
+   "agg_e2e_speedup": 1.7291,
+   "ci95": [
+    1.5918,
+    1.8949
+   ],
+   "mean_prompt_speedup": 1.8671,
+   "throughput_ratio": 1.7129,
+   "ar_tok_s": 81.3,
+   "flash_tok_s": 139.26,
+   "mean_accepted_per_round": 0.8382,
+   "by_domain": {
+    "english": {
+     "agg_e2e_speedup": 1.8075,
+     "ci95": [
+      1.555,
+      2.2983
+     ],
+     "ar_tok_s": 81.37,
+     "flash_tok_s": 146.94,
+     "n": 6
+    },
+    "json": {
+     "agg_e2e_speedup": 1.3823,
+     "ci95": [
+      1.3107,
+      1.473
+     ],
+     "ar_tok_s": 80.78,
+     "flash_tok_s": 112.05,
+     "n": 6
+    },
+    "math": {
+     "agg_e2e_speedup": 2.2379,
+     "ci95": [
+      2.1563,
+      2.4436
+     ],
+     "ar_tok_s": 81.32,
+     "flash_tok_s": 181.99,
+     "n": 6
+    },
+    "python": {
+     "agg_e2e_speedup": 2.1481,
+     "ci95": [
+      1.7031,
+      2.8079
+     ],
+     "ar_tok_s": 81.53,
+     "flash_tok_s": 169.28,
+     "n": 6
+    },
+    "sql": {
+     "agg_e2e_speedup": 2.0412,
+     "ci95": [
+      1.9411,
+      2.1539
+     ],
+     "ar_tok_s": 81.45,
+     "flash_tok_s": 166.26,
+     "n": 6
+    },
+    "turkish_prose": {
+     "agg_e2e_speedup": 1.3859,
+     "ci95": [
+      1.2601,
+      1.4871
+     ],
+     "ar_tok_s": 81.52,
+     "flash_tok_s": 112.98,
+     "n": 6
+    },
+    "turkish_qa": {
+     "agg_e2e_speedup": 1.3839,
+     "ci95": [
+      1.2224,
+      1.7462
+     ],
+     "ar_tok_s": 80.62,
+     "flash_tok_s": 107.21,
+     "n": 6
+    }
+   },
+   "non_looping_subset": {
+    "n_prompts": 28,
+    "agg_speedup": 1.7351,
+    "agg_ci95_lo": 1.5254,
+    "agg_ci95_hi": 1.9773,
+    "mean_prompt_speedup": 1.9151,
+    "mean_prompt_ci95_lo": 1.6587,
+    "mean_prompt_ci95_hi": 2.1994
+   },
+   "excluding_1_prompt_found_verbatim_in_training_prompts": {
+    "agg_e2e_speedup": 1.724,
+    "ci95": [
+     1.587,
+     1.877
+    ],
+    "n": 41
+   }
+  },
+  "32K_K3": {
+   "agg_e2e_speedup": 1.6995,
+   "ci95": [
+    1.5649,
+    1.8609
+   ],
+   "flash_tok_s": 136.87,
+   "mean_accepted_per_round": 0.8387
+  },
+  "32K_K4": {
+   "agg_e2e_speedup": 1.6821,
+   "flash_tok_s": 137.65,
+   "mean_accepted_per_round": 0.9118
+  },
+  "output_length_16K": {
+   "128": 1.6519,
+   "512": 1.7933,
+   "1024": 1.847
+  },
+  "context_length_16K_CAUTION_prompts_overlap_training_docs": {
+   "ctx_128": {
+    "agg_e2e_speedup": 1.5728,
+    "ci95": [
+     1.2439,
+     1.637
+    ],
+    "n": 3
+   },
+   "ctx_2048": {
+    "agg_e2e_speedup": 1.3549,
+    "ci95": [
+     1.1797,
+     1.5867
+    ],
+    "n": 3
+   },
+   "ctx_4096": {
+    "agg_e2e_speedup": 1.0578,
+    "ci95": [
+     0.9929,
+     1.0981
+    ],
+    "n": 3
+   },
+   "ctx_8192": {
+    "agg_e2e_speedup": 1.0703,
+    "ci95": [
+     0.9927,
+     1.1977
+    ],
+    "n": 3
+   }
+  },
+  "concurrency_16K_aggregate_throughput": {
+   "c4": {
+    "ar_agg_tok_per_s": 323.33,
+    "spec_agg_tok_per_s": 414.04,
+    "speedup": 1.2805
+   },
+   "c8": {
+    "ar_agg_tok_per_s": 566.65,
+    "spec_agg_tok_per_s": 706.26,
+    "speedup": 1.2464
+   },
+   "c16": {
+    "ar_agg_tok_per_s": 982.72,
+    "spec_agg_tok_per_s": 1137.79,
+    "speedup": 1.1578
+   }
+  }
+ },
+ "batch_invariant_mode": {
+  "hardware": "NVIDIA A100-SXM4-40GB",
+  "setting": "VLLM_BATCH_INVARIANT=1, BF16, temperature 0, max_tokens 128 (GSM8K: 320)",
+  "exactness": {
+   "sequential_40_prompts_token_ids": "40/40",
+   "batched_120_prompts_token_ids": "120/120",
+   "gsm8k_tr_200_decoded_text_and_token_count": "200/200",
+   "total": "360/360"
+  },
+  "speed": {
+   "sequential_c1_ar_tok_s": 26.37,
+   "sequential_c1_flash16k_tok_s": 43.34,
+   "speedup": 1.644,
+   "batched_120_ar_tok_s": 2884.19,
+   "batched_120_flash16k_tok_s": 2141.27,
+   "batched_speedup": 0.742,
+   "gsm200_batched_ar_tok_s": 603.27,
+   "gsm200_batched_flash16k_tok_s": 740.71
+  },
+  "default_mode_reference": {
+   "ar_tok_s": 69.21,
+   "flash16k_tok_s": 109.9,
+   "speedup": 1.588,
+   "ar_vs_flash_identical_sequences": "10/40",
+   "ar_self_repeat_identical": "7/10"
+  }
+ },
+ "drafter_validation": {
+  "set": "v2_drafter_val_independent (160 prompts, 14,266 h1 tokens, target-generated continuations)",
+  "teacher_forced_top1_agreement": {
+   "M0 (1.22M)": [
+    41.57,
+    31.99,
+    27.77
+   ],
+   "M1 (2.93M)": [
+    48.51,
+    38.83,
+    33.95
+   ],
+   "M2 (4.65M)": [
+    50.01,
+    40.52,
+    35.52
+   ]
+  },
+  "note": "Same set used for the M1/M2 checkpoint choice."
+ },
+ "soft_mtp_ablation_F1": {
+  "steps": 198,
+  "tokens_exposed": 484082,
+  "K": 2,
+  "seed_count": 1,
+  "val_top1_h1": {
+   "soft_mtp": 41.93,
+   "direct_kl": 41.95,
+   "hard_mtp": 41.43
+  },
+  "peak_allocated_gb": {
+   "soft_mtp": 21.979,
+   "direct_kl": 25.141,
+   "hard_mtp": 21.917
+  },
+  "mean_step_s": {
+   "soft_mtp": 1.98,
+   "direct_kl": 1.913,
+   "hard_mtp": 1.473
+  }
+ },
+ "vocab_coverage_heldout_val": {
+  "16K": {
+   "overall": 85.24,
+   "turkish": 81.31
+  },
+  "32K": {
+   "overall": 91.73,
+   "turkish": 89.99
+  }
+ }
+}

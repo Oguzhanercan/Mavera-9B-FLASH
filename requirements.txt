@@ -1,0 +1,9 @@
+# Core library, training and CPU tests
+torch>=2.9
+transformers>=5.20
+safetensors
+datasets
+huggingface_hub
+pytest
+# Serving / evaluation (install in a separate environment):
+#   vllm==0.35.0

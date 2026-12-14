@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Mavera-FLASH-9B: an EAGLE-3 speculative decoding drafter for Bilge-9B-base"
+type: software
+authors:
+  - family-names: Ercan
+    given-names: Oguzhan
+license: Apache-2.0
+repository-code: "https://github.com/Oguzhanercan/Mavera-FLASH-9B"
+date-released: 2026-12-14
+keywords:
+  - speculative decoding
+  - EAGLE-3
+  - Soft-MTP
+  - Turkish
+references:
+  - type: article
+    title: "EAGLE-3: Scaling up Inference Acceleration of Large Language Models via Training-Time Test"
+    authors: [{family-names: Li, given-names: Yuhui}, {family-names: Wei, given-names: Fangyun}, {family-names: Zhang, given-names: Chao}, {family-names: Zhang, given-names: Hongyang}]
+    year: 2025
+    url: "https://arxiv.org/abs/2503.01840"
+  - type: article
+    title: "Multi-Token Prediction Done Right"
+    authors: [{family-names: Teoh, given-names: Jayden}]
+    year: 2026
+    url: "https://arxiv.org/abs/2610.38331"
+  - type: article
+    title: "FR-Spec: Accelerating Large-Vocabulary Language Models via Frequency-Ranked Speculative Sampling"
+    authors: [{family-names: Zhao, given-names: Weilin}]
+    year: 2025
+    url: "https://arxiv.org/abs/2502.14856"
