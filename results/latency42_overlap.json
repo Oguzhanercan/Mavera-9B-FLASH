@@ -1,0 +1,542 @@
+{
+ "method": "Each latency prompt was compared with Phase I/V2 drafter prompts, decoded Phase I target continuations, capability/distillation text and long-context prompts. Checks: normalised verbatim containment; containment after masking digits; word 5-gram overlap; character similarity to the best candidate. Near-duplicates were confirmed by manual inspection.",
+ "not_covered": "V2 target continuations (not retained locally) - these are model outputs for training prompts.",
+ "speedup_16K_excluding_exact_and_near": {
+  "n": 38,
+  "agg_e2e_speedup": 1.706,
+  "ci95": [
+   1.567,
+   1.862
+  ]
+ },
+ "rows": [
+  {
+   "bench_id": "v2lat_tr_prose_0",
+   "domain": "turkish_prose",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.033,
+   "max_char_similarity": 0.022,
+   "closest_training_item": [
+    "p1_capability_train",
+    "cap_turkish_0631"
+   ]
+  },
+  {
+   "bench_id": "v2lat_tr_prose_1",
+   "domain": "turkish_prose",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.0,
+   "max_char_similarity": 0.0,
+   "closest_training_item": null
+  },
+  {
+   "bench_id": "v2lat_tr_prose_2",
+   "domain": "turkish_prose",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.018,
+   "max_char_similarity": 0.15,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_tr_04300"
+   ]
+  },
+  {
+   "bench_id": "v2lat_tr_prose_3",
+   "domain": "turkish_prose",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.0,
+   "max_char_similarity": 0.0,
+   "closest_training_item": null
+  },
+  {
+   "bench_id": "v2lat_tr_prose_4",
+   "domain": "turkish_prose",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.0,
+   "max_char_similarity": 0.0,
+   "closest_training_item": null
+  },
+  {
+   "bench_id": "v2lat_tr_prose_5",
+   "domain": "turkish_prose",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.0,
+   "max_char_similarity": 0.0,
+   "closest_training_item": null
+  },
+  {
+   "bench_id": "v2lat_tr_qa_0",
+   "domain": "turkish_qa",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.049,
+   "max_char_similarity": 0.166,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_tr_01926"
+   ]
+  },
+  {
+   "bench_id": "v2lat_tr_qa_1",
+   "domain": "turkish_qa",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.055,
+   "max_char_similarity": 0.156,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_tr_05126"
+   ]
+  },
+  {
+   "bench_id": "v2lat_tr_qa_2",
+   "domain": "turkish_qa",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.057,
+   "max_char_similarity": 0.112,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_tr_02901"
+   ]
+  },
+  {
+   "bench_id": "v2lat_tr_qa_3",
+   "domain": "turkish_qa",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.053,
+   "max_char_similarity": 0.051,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_tr_04731"
+   ]
+  },
+  {
+   "bench_id": "v2lat_tr_qa_4",
+   "domain": "turkish_qa",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.045,
+   "max_char_similarity": 0.16,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_tr_02071"
+   ]
+  },
+  {
+   "bench_id": "v2lat_tr_qa_5",
+   "domain": "turkish_qa",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.047,
+   "max_char_similarity": 0.168,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_tr_00641"
+   ]
+  },
+  {
+   "bench_id": "v2lat_math_0",
+   "domain": "math",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.048,
+   "max_char_similarity": 0.206,
+   "closest_training_item": [
+    "p1_drafter_prompts",
+    "dr_math_0192"
+   ]
+  },
+  {
+   "bench_id": "v2lat_math_1",
+   "domain": "math",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.026,
+   "max_char_similarity": 0.51,
+   "closest_training_item": [
+    "p1_drafter_prompts",
+    "dr_math_0278"
+   ]
+  },
+  {
+   "bench_id": "v2lat_math_2",
+   "domain": "math",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.081,
+   "max_char_similarity": 0.488,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_math_01009"
+   ]
+  },
+  {
+   "bench_id": "v2lat_math_3",
+   "domain": "math",
+   "classification": "exact",
+   "n_exact_containments": 1,
+   "n_digit_masked_containments": 300,
+   "max_5gram_overlap": 1.0,
+   "max_char_similarity": 1.0,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_math_03172"
+   ]
+  },
+  {
+   "bench_id": "v2lat_math_4",
+   "domain": "math",
+   "classification": "near_duplicate_template",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 27,
+   "max_5gram_overlap": 0.583,
+   "max_char_similarity": 1.0,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_math_03329"
+   ]
+  },
+  {
+   "bench_id": "v2lat_math_5",
+   "domain": "math",
+   "classification": "near_duplicate_template",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 3,
+   "max_5gram_overlap": 0.478,
+   "max_char_similarity": 0.979,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_math_03228"
+   ]
+  },
+  {
+   "bench_id": "v2lat_python_0",
+   "domain": "python",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.333,
+   "max_char_similarity": 0.562,
+   "closest_training_item": [
+    "p1_capability_train",
+    "cap_python_0098"
+   ]
+  },
+  {
+   "bench_id": "v2lat_python_1",
+   "domain": "python",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.222,
+   "max_char_similarity": 0.7,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_py_01463"
+   ]
+  },
+  {
+   "bench_id": "v2lat_python_2",
+   "domain": "python",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.136,
+   "max_char_similarity": 0.619,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_py_00884"
+   ]
+  },
+  {
+   "bench_id": "v2lat_python_3",
+   "domain": "python",
+   "classification": "near_duplicate_paraphrase",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.333,
+   "max_char_similarity": 0.563,
+   "closest_training_item": [
+    "v2_online_distill_docs",
+    "v2dist_py_0554"
+   ]
+  },
+  {
+   "bench_id": "v2lat_python_4",
+   "domain": "python",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.091,
+   "max_char_similarity": 0.72,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_py_02533"
+   ]
+  },
+  {
+   "bench_id": "v2lat_python_5",
+   "domain": "python",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.071,
+   "max_char_similarity": 0.642,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_py_00350"
+   ]
+  },
+  {
+   "bench_id": "v2lat_sql_0",
+   "domain": "sql",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.158,
+   "max_char_similarity": 0.774,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_sql_01516"
+   ]
+  },
+  {
+   "bench_id": "v2lat_sql_1",
+   "domain": "sql",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.046,
+   "max_char_similarity": 0.267,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_sql_00720"
+   ]
+  },
+  {
+   "bench_id": "v2lat_sql_2",
+   "domain": "sql",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.051,
+   "max_char_similarity": 0.228,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_sql_00171"
+   ]
+  },
+  {
+   "bench_id": "v2lat_sql_3",
+   "domain": "sql",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.045,
+   "max_char_similarity": 0.322,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_sql_00747"
+   ]
+  },
+  {
+   "bench_id": "v2lat_sql_4",
+   "domain": "sql",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.194,
+   "max_char_similarity": 0.384,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_sql_00481"
+   ]
+  },
+  {
+   "bench_id": "v2lat_sql_5",
+   "domain": "sql",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.091,
+   "max_char_similarity": 0.193,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_sql_00363"
+   ]
+  },
+  {
+   "bench_id": "v2lat_json_0",
+   "domain": "json",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.073,
+   "max_char_similarity": 0.243,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_json_00304"
+   ]
+  },
+  {
+   "bench_id": "v2lat_json_1",
+   "domain": "json",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.069,
+   "max_char_similarity": 0.221,
+   "closest_training_item": [
+    "p1_drafter_prompts",
+    "dr_en_0098"
+   ]
+  },
+  {
+   "bench_id": "v2lat_json_2",
+   "domain": "json",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.071,
+   "max_char_similarity": 0.24,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_json_01584"
+   ]
+  },
+  {
+   "bench_id": "v2lat_json_3",
+   "domain": "json",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.082,
+   "max_char_similarity": 0.221,
+   "closest_training_item": [
+    "p1_drafter_prompts",
+    "dr_en_0202"
+   ]
+  },
+  {
+   "bench_id": "v2lat_json_4",
+   "domain": "json",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.071,
+   "max_char_similarity": 0.221,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_json_00304"
+   ]
+  },
+  {
+   "bench_id": "v2lat_json_5",
+   "domain": "json",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.095,
+   "max_char_similarity": 0.206,
+   "closest_training_item": [
+    "v2_drafter_prompts",
+    "v2_json_00228"
+   ]
+  },
+  {
+   "bench_id": "v2lat_english_0",
+   "domain": "english",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.164,
+   "max_char_similarity": 0.246,
+   "closest_training_item": [
+    "v2_online_distill_docs",
+    "v2dist_en_0065"
+   ]
+  },
+  {
+   "bench_id": "v2lat_english_1",
+   "domain": "english",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.033,
+   "max_char_similarity": 0.039,
+   "closest_training_item": [
+    "v2_long_context_prompts",
+    "v2_long_en_0237"
+   ]
+  },
+  {
+   "bench_id": "v2lat_english_2",
+   "domain": "english",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.0,
+   "max_char_similarity": 0.0,
+   "closest_training_item": null
+  },
+  {
+   "bench_id": "v2lat_english_3",
+   "domain": "english",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.032,
+   "max_char_similarity": 0.026,
+   "closest_training_item": [
+    "v2_long_context_prompts",
+    "v2_long_en_0282"
+   ]
+  },
+  {
+   "bench_id": "v2lat_english_4",
+   "domain": "english",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.03,
+   "max_char_similarity": 0.035,
+   "closest_training_item": [
+    "v2_online_distill_docs",
+    "v2dist_en_0262"
+   ]
+  },
+  {
+   "bench_id": "v2lat_english_5",
+   "domain": "english",
+   "classification": "no_meaningful_overlap",
+   "n_exact_containments": 0,
+   "n_digit_masked_containments": 0,
+   "max_5gram_overlap": 0.0,
+   "max_char_similarity": 0.0,
+   "closest_training_item": null
+  }
+ ]
+}

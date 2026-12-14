@@ -21,7 +21,10 @@
 - **Task formats:** the letter-generation multiple-choice protocol differs from standard log-likelihood scoring.
 - **Dataset revisions:** these are not pinned inside the evaluation scripts.
 - **Overlap with training data:**
-  - One latency prompt appears verbatim among the drafter training prompts. Excluding it changes the headline from 1.729× to 1.724×.
+  - 42 latency prompts vs drafter training data (prompts, target continuations, distillation and long-context text):
+    - **1 exact match**: `v2lat_math_3` appears verbatim in the V2 drafter prompts.
+    - **3 meaningful near-duplicates**: `v2lat_math_4` and `v2lat_math_5` come from the same Turkish math template generator as training prompts and differ only in numbers; `v2lat_python_3` paraphrases a training task whose solution appears in the distillation documents.
+    - Excluding all 4 gives 1.706× [1.567, 1.862] on 38 prompts (16K), vs 1.729× on all 42. The remaining prompts share only the prompt format with training items, not content.
   - Small 13-gram overlaps exist between drafter training text and HellaSwag-TR (4 items) and MBPP (11 items). These can only affect draft acceptance, not target answers.
 - **Checkpoint selection:** the validation set used to report drafter agreement was also used to choose the checkpoint.
 

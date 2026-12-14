@@ -41,7 +41,32 @@ The "training pool" counts every token in the training documents, including long
 
 `colab_f1_f2_complete.py` contains the small Soft-MTP vs direct-KL vs hard-MTP ablation (198 steps, K=2, one seed).
 
-Relevant environment variables: `FLASH_CODE_DIR`, `FLASH_ARTIFACTS_DIR`, `FLASH_CKPT_PATH` (M0 checkpoint), `V2_M1_STEPS`, `V2_M2_STEPS`, `COLAB_CODE_DIR`, `COLAB_ARTIFACTS_DIR`, `COLAB_CKPT_DIR`.
+### Exact commands
+
+The exact settings are in `configs/release_training.env`. Note that the release run used `V2_M1_STEPS=550` and `V2_M2_STEPS=650`, not the script defaults. Run from the repository root; data from step 1 must be in `artifacts/datasets*/`.
+
+```bash
+set -a; source configs/release_training.env; set +a
+export COLAB_CODE_DIR=$PWD
+
+# Phase I target continuations (writes drafter_corpus_f1.jsonl), then M0
+COLAB_ARTIFACTS_DIR=out/f1 COLAB_CKPT_DIR=out/f1_ckpt python scripts/colab_f1_pilot.py
+cp out/f1/drafter_corpus_f1.jsonl artifacts/datasets/
+COLAB_ARTIFACTS_DIR=out/m0 COLAB_CKPT_DIR=out/m0_ckpt python scripts/colab_scale_drafter.py
+#   -> out/m0/flash_head_scaled_k3.pt, out/m0/scaled_token_counts.json
+
+# V2: vLLM target generation (inside the script), M1, M2, and 16K/32K Eagle3 exports
+FLASH_CODE_DIR=$PWD FLASH_ARTIFACTS_DIR=out/v2 \
+FLASH_CKPT_PATH=out/m0/flash_head_scaled_k3.pt FLASH_COUNTS_PATH=out/m0/scaled_token_counts.json \
+python scripts/colab_v2_scale_drafter.py
+#   -> out/v2/flash_head_v2_5m.pt (M2), speculators_eagle3_v2_final_v{16000,32000}.tar.gz
+```
+
+Notes:
+
+- `colab_v2_scale_drafter.py` creates a separate vLLM 0.35.0 environment under `/content/vllm_venv` for target generation. Edit `_ensure_vllm_venv` if `/content` is not writable.
+- The scripts check for an A100 (`COLAB_EXPECTED_GPU`).
+- Training is not bit-reproducible across hardware or library versions. The released weights are the reference artifact.
 
 ## 3. Evaluation (vLLM environment)
 

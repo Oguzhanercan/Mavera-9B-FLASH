@@ -1,17 +1,54 @@
-# Mavera-FLASH-9B
+<p align="center">
+  <img src="assets/mavera-banner.png" alt="Mavera" width="100%">
+</p>
 
-> **Built with Bilge** — https://bilge.gov.tr/license
-> The released drafter is derived from Bilge-9B-base, developed by TÜBİTAK BİLGEM. This is an independent project, not endorsed, approved, tested, certified or validated by TÜBİTAK or TÜBİTAK BİLGEM.
+<h1 align="center">Mavera-FLASH-9B</h1>
 
-Mavera-FLASH-9B is a speculative decoding drafter for [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base). It makes inference faster and is not a new language model. This repository contains the research code used to train, export and evaluate it. The weights are published separately on Hugging Face: [`oguzhanercan/Mavera-FLASH-9B`](https://huggingface.co/oguzhanercan/Mavera-FLASH-9B).
+<p align="center">An EAGLE-3-compatible speculative decoding accelerator for Bilge-9B-base</p>
 
-In short:
+<p align="center">
+  <a href="https://huggingface.co/oguzhanercan/Mavera-FLASH-9B">Model Weights</a> ·
+  <a href="https://github.com/Oguzhanercan/Mavera-FLASH-9B">GitHub</a> ·
+  <a href="https://oguzhanercan.github.io/">Author Website</a>
+</p>
 
-- **Drafter:** an EAGLE-3-compatible drafter (167.79M trainable parameters). It reads layers 12, 24 and 35 of the frozen target.
-- **Training objective:** Soft-MTP KL-gradient recovery through the target's shared, frozen output head.
-- **Vocabulary:** frequency-ranked draft vocabularies (16K / 32K), FR-Spec style.
-- **Serving:** native serving in vLLM 0.35.0 with `num_speculative_tokens=3`.
-- **Speed:** 1.73× aggregate end-to-end speedup at concurrency 1 on an A100-80GB. Results vary by workload; see [EVALUATION.md](EVALUATION.md).
+<p align="center">
+  <a href="https://bilge.gov.tr/license">Built with Bilge</a> ·
+  upstream model: <a href="https://huggingface.co/BILGEM-AI/Bilge-9B-base">BILGEM-AI/Bilge-9B-base</a>
+</p>
+
+Mavera-FLASH-9B is a draft model for speculative decoding. It speeds up inference of [`BILGEM-AI/Bilge-9B-base`](https://huggingface.co/BILGEM-AI/Bilge-9B-base) and cannot generate text on its own; Bilge-9B-base verifies every token. This repository contains the code used to train, export and evaluate the drafter. The weights and the serving guide are on [Hugging Face](https://huggingface.co/oguzhanercan/Mavera-FLASH-9B).
+
+The drafter derives from Bilge-9B-base, developed by TÜBİTAK BİLGEM. It is an independent project and is not endorsed, approved, tested, certified or validated by TÜBİTAK or TÜBİTAK BİLGEM.
+
+## Overview
+
+```
+Bilge-9B-base (frozen)                      Mavera-FLASH-9B drafter (167.79M params)
+  layers 12, 24, 35  ── h12 ⊕ h24 ⊕ h35 ──▶  fc (3×4096 → 4096)
+  token embeddings   ── e(x_t+1) ────────▶  1 decoder block, run K=3 times recurrently
+                                            frequency-ranked head (16K or 32K rows of Bilge's lm_head)
+                         ◀── 3 proposed tokens; one target forward pass verifies them ──
+```
+
+- **Training:** Soft-MTP KL-gradient recovery through the target's shared, frozen output head, with EAGLE-3 training-time-test unrolling. Bilge-9B-base stays frozen.
+- **Serving:** native vLLM 0.35.0 (`method: eagle3`, `num_speculative_tokens: 3`).
+- **Measured speed:** A100-80GB, BF16, concurrency 1, 42 prompts × 192 tokens.
+  - 1.73× aggregate end-to-end speedup;
+  - 1.71× on the 38 prompts without training-data overlap;
+  - by domain, from about 1.4× (Turkish prose/QA, JSON) to about 2.2× (math).
+- **Where it helps less:**
+  - prompts of 4K–8K tokens: about 1.06×;
+  - high concurrency: 1.16× aggregate at c=16;
+  - batch-invariant batched serving: 0.74×.
+- **Numerical behaviour:** default BF16 serving is not bit-identical to autoregressive decoding. `VLLM_BATCH_INVARIANT=1` gave identical greedy outputs in all 360 tests on an A100.
+
+## Mavera model family
+
+The two models are separate research artifacts. There is no merged, accelerated multimodal model.
+
+- **Mavera-FLASH-9B** (this repository): inference acceleration for text generation with Bilge-9B-base.
+- **[Mavera-9B-VLM](https://huggingface.co/oguzhanercan/Mavera-9B-VLM):** a multimodal research preview built on Bilge-9B-base and SigLIP 2.
 
 Speculative decoding, EAGLE-3, Soft-MTP and FR-Spec are prior work (see [References](#references)). This project adapts and integrates them for Bilge-9B-base, and engineers and evaluates the result.
 

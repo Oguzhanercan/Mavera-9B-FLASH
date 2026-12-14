@@ -23,7 +23,17 @@ Protocol:
 | Turkish QA | 1.384× | 1.360× |
 | JSON | 1.382× | 1.359× |
 
-The domain rows have only 6 prompts each. Further results:
+The domain rows have only 6 prompts each.
+
+**Training-data overlap.** One prompt is an exact copy of a training prompt (`v2lat_math_3`), and three are meaningful near-duplicates (`v2lat_math_4`, `v2lat_math_5`, `v2lat_python_3`). Excluding them gives:
+
+- 16K: 1.706× [1.567, 1.862] (n=38);
+- 32K: 1.677×;
+- the remaining math prompts: 2.17×.
+
+Per-prompt details are in `results/latency42_overlap.json`.
+
+Further results:
 
 - **Output length (7 prompts):** 1.65× at 128 tokens, 1.79× at 512, 1.85× at 1024.
 - **Prompt length (3 prompts each, 128 output tokens):** 1.57× at 128, 1.35× at 2K, 1.06× at 4K, 1.07× at 8K. These prompts overlap the online-distillation training documents, so the numbers are optimistic.

@@ -4,7 +4,7 @@ title: "Mavera-FLASH-9B: an EAGLE-3 speculative decoding drafter for Bilge-9B-ba
 type: software
 authors:
   - family-names: Ercan
-    given-names: Oguzhan
+    given-names: Oğuzhan
 license: Apache-2.0
 repository-code: "https://github.com/Oguzhanercan/Mavera-FLASH-9B"
 date-released: 2026-12-14
