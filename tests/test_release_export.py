@@ -1,6 +1,6 @@
 """Structural check of a downloaded release export (CPU only).
 
-Usage:  FLASH_EXPORT_DIR=./Mavera-FLASH-9B/16k python -m pytest -q tests/test_release_export.py
+Usage:  FLASH_EXPORT_DIR=./Mavera-9B-FLASH/16k python -m pytest -q tests/test_release_export.py
 Skipped when FLASH_EXPORT_DIR is not set.
 """
 

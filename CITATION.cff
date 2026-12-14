@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "Mavera-FLASH-9B: an EAGLE-3 speculative decoding drafter for Bilge-9B-base"
+title: "Mavera-9B-FLASH: an EAGLE-3 speculative decoding drafter for Bilge-9B-base"
 type: software
 authors:
   - family-names: Ercan
     given-names: Oğuzhan
 license: Apache-2.0
-repository-code: "https://github.com/Oguzhanercan/Mavera-FLASH-9B"
+repository-code: "https://github.com/Oguzhanercan/Mavera-9B-FLASH"
 date-released: 2026-12-14
 keywords:
   - speculative decoding
